@@ -18,3 +18,8 @@ def test_remise_de_10_pourcent():
 def test_montant_negatif_refuse():
     with pytest.raises(ValueError):
         calculer_tva(-5)
+
+
+def test_remise_hors_bornes_refusee():
+    with pytest.raises(ValueError):
+        appliquer_remise(50, 150)
