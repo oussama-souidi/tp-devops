@@ -1,0 +1,13 @@
+# Fichiers à NE PAS envoyer au moteur Docker (image plus petite, build plus rapide, pas de secrets)
+.git
+.github
+.venv
+# **/ : le motif s'applique aussi dans les sous-dossiers (app/, tests/)
+**/__pycache__
+**/*.pyc
+.pytest_cache/
+*.db
+# Énoncé et captures : inutiles à l'exécution
+docs/
+k8s/
+.env
