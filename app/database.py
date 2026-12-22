@@ -14,6 +14,7 @@ engine = create_engine(DATABASE_URL, connect_args=connect_args, pool_pre_ping=Tr
 SessionLocal = sessionmaker(bind=engine, autoflush=False)
 Base = declarative_base()
 
+
 class Produit(Base):
     """Table « produits » du catalogue."""
     __tablename__ = "produits"
@@ -22,8 +23,9 @@ class Produit(Base):
     prix_ht = Column(Float, nullable=False)
     stock = Column(Integer, default=0)
 
+
 def get_session():
-    """Fournit une session par requête HTTP et la ferme toujours à la fin (dépendance FastAPI).""" 
+    """Fournit une session par requête HTTP et la ferme toujours à la fin (dépendance FastAPI)."""
     session = SessionLocal()
     try:
         yield session
