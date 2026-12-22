@@ -17,6 +17,6 @@ def prix_ttc(montant_ht: float, taux: float = TAUX_TVA):
 
 def appliquer_remise(prix: float, pourcentage: float):
     """Appliquer une remise comprise entre 0 et 100 %."""
-    if not 0 <= pourcentage <= 1000:  # ERREUR VOLONTAIRE : la borne est 100
+    if not 0 <= pourcentage <= 100:
         raise ValueError("La remise doit etre comprise entre 0 et 100%.")
     return round(prix * (1 - pourcentage/100), 2)
